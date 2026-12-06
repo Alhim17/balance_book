@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema dialog pemilih tanggal: selalu gelap dengan teks terang -->
+    <style name="Theme.BalanceBook.DatePickerDialog" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">@color/colorPrimary</item>
+        <item name="android:colorControlActivated">@color/colorPrimary</item>
+        <item name="android:colorControlHighlight">@color/colorSpinnerHighlight</item>
+        <item name="android:textColorPrimary">@color/colorTextPrimary</item>
+        <item name="android:textColorSecondary">@color/colorTextSecondary</item>
+        <item name="android:textColorHint">@color/colorHint</item>
+        <item name="android:textColorPrimaryInverse">@color/white</item>
+        <item name="android:colorBackgroundFloating">@color/colorSurface</item>
+        <item name="android:windowBackground">@drawable/bg_dialog_surface</item>
+        <item name="android:datePickerStyle">@style/Widget.BalanceBook.DatePicker</item>
+    </style>
+
+    <!-- Gaya kalender: header tetap gelap, teks terang, tanggal terpilih emerald -->
+    <style name="Widget.BalanceBook.DatePicker" parent="@android:style/Widget.Material.DatePicker">
+        <item name="android:headerBackground">@color/colorSurfaceElevated</item>
+        <item name="android:colorAccent">@color/colorPrimary</item>
+        <item name="android:colorControlActivated">@color/colorPrimary</item>
+        <item name="android:textColorPrimary">@color/colorTextPrimary</item>
+        <item name="android:textColorSecondary">@color/colorTextSecondary</item>
+        <item name="android:textColorHint">@color/colorHint</item>
+        <item name="android:textColorPrimaryInverse">@color/white</item>
+    </style>
+</resources>

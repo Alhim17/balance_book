@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pill "frosted glass" di dalam kartu saldo -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#26FFFFFF" />
+    <stroke android:width="1dp" android:color="#40FFFFFF" />
+    <corners android:radius="20dp" />
+</shape>

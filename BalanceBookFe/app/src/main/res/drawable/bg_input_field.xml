@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kotak input: permukaan #1A222C dengan border slate-700 agar tegas di canvas #0F141C -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/colorSurface" />
+    <stroke
+        android:width="1dp"
+        android:color="@color/colorSpinnerHighlight" />
+    <corners android:radius="12dp" />
+</shape>

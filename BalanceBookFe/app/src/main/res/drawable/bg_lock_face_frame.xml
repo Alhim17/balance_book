@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bingkai panduan wajah: garis putus-putus warna primary. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/colorEmeraldTint" />
+    <stroke
+        android:width="2dp"
+        android:color="@color/colorPrimary"
+        android:dashGap="6dp"
+        android:dashWidth="10dp" />
+    <corners android:radius="90dp" />
+</shape>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Latar dialog kalender: permukaan gelap terangkat + border slate-700, sudut membulat -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetBottom="8dp"
+    android:insetLeft="12dp"
+    android:insetRight="12dp"
+    android:insetTop="8dp">
+    <shape android:shape="rectangle">
+        <solid android:color="@color/colorSurface" />
+        <stroke
+            android:width="1dp"
+            android:color="@color/colorSpinnerHighlight" />
+        <corners android:radius="20dp" />
+    </shape>
+</inset>

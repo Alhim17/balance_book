@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ikon wajah dalam bingkai pemindai (tint diatur dari layout). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- sudut bingkai pemindai -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M3,8V5.5A2.5,2.5 0 0 1 5.5,3H8v1.5H5.5A1,1 0 0 0 4.5,5.5V8H3zM16,3h2.5A2.5,2.5 0 0 1 21,5.5V8h-1.5V5.5a1,1 0 0 0 -1,-1H16V3zM3,16h1.5v2.5a1,1 0 0 0 1,1H8V21H5.5A2.5,2.5 0 0 1 3,18.5V16zM19.5,16H21v2.5A2.5,2.5 0 0 1 18.5,21H16v-1.5h2.5a1,1 0 0 0 1,-1V16z" />
+
+    <!-- wajah: mata + senyum -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M9,9.5a1.1,1.1 0 1 1 0,2.2a1.1,1.1 0 0 1 0,-2.2zM15,9.5a1.1,1.1 0 1 1 0,2.2a1.1,1.1 0 0 1 0,-2.2z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M8.2,13.8h1.4c0.5,1.1 1.4,1.7 2.4,1.7s1.9,-0.6 2.4,-1.7h1.4c-0.6,1.9 -2.1,3.1 -3.8,3.1s-3.2,-1.2 -3.8,-3.1z" />
+</vector>

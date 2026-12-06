@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BalanceBook</string>
+    <string name="tagline">Kelola Keuanganmu dengan Mudah</string>
+
+    <!-- Autentikasi -->
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Kata Sandi</string>
+    <string name="hint_name">Nama Lengkap</string>
+    <string name="hint_confirm_password">Konfirmasi Kata Sandi</string>
+    <string name="btn_login">Masuk</string>
+    <string name="btn_register">Daftar</string>
+    <string name="no_account">Belum punya akun? </string>
+    <string name="have_account">Sudah punya akun? </string>
+    <string name="login_title">Selamat Datang</string>
+    <string name="register_title">Buat Akun Baru</string>
+
+    <!-- Navigasi bawah -->
+    <string name="nav_dashboard">Beranda</string>
+    <string name="nav_history">Riwayat</string>
+    <string name="nav_reports">Laporan</string>
+    <string name="nav_settings">Pengaturan</string>
+
+    <!-- Umum -->
+    <string name="back">Kembali</string>
+    <string name="select_date">Pilih tanggal</string>
+
+    <!-- Beranda -->
+    <string name="total_balance">Saldo Saat Ini</string>
+    <string name="this_month_income">Pemasukan Bulan Ini</string>
+    <string name="this_month_expense">Pengeluaran Bulan Ini</string>
+    <string name="recent_transactions">Transaksi Terbaru</string>
+    <string name="see_all">Lihat Semua</string>
+    <string name="greeting">Halo, Pengguna!</string>
+
+    <!-- Transaksi -->
+    <string name="add_transaction">Tambah Transaksi</string>
+    <string name="income">Pemasukan</string>
+    <string name="expense">Pengeluaran</string>
+    <string name="hint_amount">Jumlah</string>
+    <string name="hint_category">Kategori</string>
+    <string name="hint_date">Tanggal</string>
+    <string name="hint_note">Catatan (opsional)</string>
+    <string name="btn_save">Simpan</string>
+    <string name="transaction_history">Riwayat Transaksi</string>
+    <string name="filter">Filter</string>
+    <string name="no_transactions">Belum ada transaksi</string>
+
+    <!-- Laporan -->
+    <string name="financial_report">Laporan Keuangan</string>
+    <string name="period_daily">Harian</string>
+    <string name="period_monthly">Bulanan</string>
+    <string name="period_yearly">Tahunan</string>
+    <string name="chart_placeholder">Grafik akan ditampilkan di sini</string>
+    <string name="income_summary">Total Pemasukan</string>
+    <string name="expense_summary">Total Pengeluaran</string>
+
+    <!-- Pengaturan -->
+    <string name="settings">Pengaturan</string>
+    <string name="monthly_budget">Anggaran Bulanan</string>
+    <string name="budget_label">Atur batas pengeluaran bulananmu</string>
+    <string name="export_data">Ekspor Data</string>
+    <string name="export_pdf">Ekspor ke PDF</string>
+    <string name="export_excel">Ekspor ke Excel</string>
+    <string name="export_csv">Ekspor ke CSV</string>
+    <string name="profile_section">Profil</string>
+    <string name="edit_profile">Edit Profil</string>
+    <string name="logout">Keluar</string>
+    <string name="app_version">Versi Aplikasi</string>
+
+    <!-- Layar Profil &amp; Pengaturan -->
+    <string name="profile_settings_title">Profil &amp; Pengaturan</string>
+    <string name="lbl_preferences">Preferensi</string>
+    <string name="lbl_data_export">Data &amp; Ekspor</string>
+    <string name="menu_currency">Pengaturan Mata Uang</string>
+    <string name="menu_currency_sub">IDR (Rp) - Rupiah Indonesia</string>
+    <string name="lbl_dark_mode">Mode Gelap</string>
+    <string name="lbl_dark_mode_sub">Gunakan tema gelap</string>
+    <string name="menu_export_data">Ekspor Data</string>
+    <string name="menu_export_sub">Unduh sebagai PDF atau CSV</string>
+    <string name="btn_logout">Keluar</string>
+    <string name="app_version_text">BalanceBook v2.4.0</string>
+    <string name="notification_setting">Notifikasi</string>
+    <string name="budget_warning">Peringatan saat anggaran hampir habis</string>
+    <string name="hint_budget">Masukkan anggaran bulanan (Rp)</string>
+    <string name="btn_save_budget">Simpan Anggaran</string>
+    <string name="budget_used">Terpakai</string>
+
+    <!-- Layar Masuk -->
+    <string name="tagline_en">Kelola keuanganmu dengan mudah</string>
+    <string name="login_welcome">Selamat Datang Kembali</string>
+    <string name="label_email">Alamat Email</string>
+    <string name="label_password">Kata Sandi</string>
+    <string name="forgot">Lupa?</string>
+    <string name="sign_in">Masuk</string>
+    <string name="or_continue_with">Atau lanjutkan dengan</string>
+    <string name="google">Google</string>
+    <string name="no_account_en">Belum punya akun?\u0020</string>
+    <string name="register_now">Daftar sekarang</string>
+    <string name="login_subtitle">Masuk untuk memantau saldo dan catatan keuanganmu.</string>
+    <string name="login_security_badge">Aman &amp; Terenkripsi</string>
+    <string name="login_antibot_note">Akun baru wajib kata sandi dengan huruf kapital, angka, dan verifikasi OTP.</string>
+    <string name="register_subtitle_step1">Lengkapi data akun dengan kata sandi kuat untuk keamanan.</string>
+    <string name="register_subtitle_step2">Masukkan 6 digit kode OTP yang dikirim ke email Anda.</string>
+    <string name="password_rules_title">Syarat Kata Sandi (Anti-Bot)</string>
+    <string name="password_rule_length">Minimal 8 karakter</string>
+    <string name="password_rule_uppercase">Minimal 1 huruf kapital (A-Z)</string>
+    <string name="password_rule_number">Minimal 1 angka (0-9)</string>
+    <string name="register_cta">Daftar &amp; Kirim Kode OTP</string>
+    <string name="google_continue">Masuk dengan Google</string>
+
+    <!-- Beranda -->
+    <string name="current_balance">Saldo Saat Ini</string>
+    <string name="primary_account">Akun Utama</string>
+    <string name="trending_up" formatted="false">+2,4% dari bulan lalu</string>
+    <string name="total_income">Total Pemasukan</string>
+    <string name="total_expenses">Total Pengeluaran</string>
+    <string name="expense_breakdown">Rincian Pengeluaran</string>
+    <string name="see_details">Lihat detail</string>
+    <string name="add_income">Tambah Pemasukan</string>
+    <string name="add_expense">Tambah Pengeluaran</string>
+    <string name="recent_transactions_title">Transaksi Terbaru</string>
+    <string name="view_all">Lihat Semua</string>
+    <string name="nav_home">Beranda</string>
+    <string name="nav_stats">Statistik</string>
+    <string name="nav_wallet">Dompet</string>
+
+    <!-- Layar Riwayat -->
+    <string name="transactions_title">Transaksi</string>
+    <string name="search_hint">Cari transaksi&#8230;</string>
+    <string name="filter_date">Tanggal</string>
+    <string name="filter_date_to">Sampai Tanggal</string>
+    <string name="filter_category">Kategori</string>
+    <string name="filter_type">Tipe</string>
+    <string name="filter_more">Lainnya</string>
+    <string name="nav_insights">Insight</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- Anggaran / Laporan -->
+    <string name="budget_title">Batas Pengeluaran Bulanan</string>
+    <string name="budget_of">DARI ANGGARAN</string>
+    <string name="spent_so_far">Sudah terpakai</string>
+    <string name="total_budget">Total Anggaran</string>
+    <string name="categories_title">Kategori</string>
+    <string name="view_all_budget">Lihat Semua</string>
+    <string name="near_limit">Hampir Batas</string>
+    <string name="over_budget">Melebihi Anggaran</string>
+    <string name="nav_budget">Anggaran</string>
+    <string name="nav_savings">Tabungan</string>
+    <string name="nav_settings_label">Pengaturan</string>
+
+    <!-- Layar Tambah Transaksi -->
+    <string name="add_transaction_title">Tambah Transaksi</string>
+    <string name="edit_transaction_title">Edit Transaksi</string>
+    <string name="delete_transaction">Hapus</string>
+    <string name="delete_transaction_confirm_title">Hapus Transaksi?</string>
+    <string name="delete_transaction_confirm_message">Transaksi ini akan dihapus secara permanen.</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_cancel">Batal</string>
+    <string name="transaction_deleted">Transaksi dihapus</string>
+    <string name="transaction_updated">Transaksi diperbarui</string>
+    <string name="type_income">Pemasukan</string>
+    <string name="type_expense">Pengeluaran</string>
+    <string name="lbl_amount">Jumlah</string>
+    <string name="lbl_category">Kategori</string>
+    <string name="lbl_date">Tanggal</string>
+    <string name="lbl_notes">Catatan</string>
+    <string name="hint_what_for">Untuk keperluan apa?</string>
+    <string name="save_transaction">Simpan Transaksi</string>
+
+    <!-- Layar Laporan -->
+    <string name="reports_title">Laporan</string>
+    <string name="period_month">Bulanan</string>
+    <string name="period_quarter">Triwulan</string>
+    <string name="period_year">Tahunan</string>
+    <string name="monthly_expenses_label">Pengeluaran Bulanan</string>
+    <string name="income_vs_expenses">Pemasukan vs Pengeluaran</string>
+    <string name="top_categories">Kategori Teratas</string>
+    <string name="view_all_label">Lihat Semua</string>
+    <string name="net_cash_flow">Arus Kas Bersih</string>
+    <string name="nav_ledger">Riwayat</string>
+    <string name="nav_reports_label">Laporan</string>
+    <string name="nav_profile_label">Profil</string>
+    <string name="lbl_jan">JAN</string>
+    <string name="lbl_feb">FEB</string>
+    <string name="lbl_mar">MAR</string>
+    <string name="lbl_apr">APR</string>
+    <string name="lbl_may">MEI</string>
+    <string name="lbl_jun">JUN</string>
+    <string name="lbl_income">Pemasukan</string>
+    <string name="lbl_expenses">Pengeluaran</string>
+    <string name="lbl_savings">Tabungan</string>
+
+    <!-- Kategori transaksi -->
+    <string name="category_select">Pilih kategori</string>
+    <string-array name="categories_income">
+        <item>Pilih kategori</item>
+        <item>Gaji</item>
+        <item>Uang Saku</item>
+        <item>Bonus</item>
+        <item>Hadiah</item>
+        <item>Freelance</item>
+        <item>Investasi</item>
+        <item>Lainnya</item>
+    </string-array>
+    <string-array name="categories_expense">
+        <item>Pilih kategori</item>
+        <item>Makanan &amp; Minuman</item>
+        <item>Transportasi</item>
+        <item>Belanja</item>
+        <item>Hiburan</item>
+        <item>Tagihan &amp; Utilitas</item>
+        <item>Kesehatan</item>
+        <item>Pendidikan</item>
+        <item>Lainnya</item>
+    </string-array>
+
+    <string name="google_web_client_id">YOUR_WEB_CLIENT_ID.apps.googleusercontent.com</string>
+
+    <!-- Kunci aplikasi (verifikasi wajah / sidik jari) -->
+    <string name="lock_title">Verifikasi Wajah</string>
+    <string name="lock_subtitle">Demi keamanan akun BalanceBook Anda, lakukan verifikasi sebelum melanjutkan.</string>
+    <string name="lock_step_1">1. Pastikan Anda berada di tempat yang memiliki pencahayaan cukup.</string>
+    <string name="lock_step_2">2. Tempatkan wajah Anda di tengah bingkai yang tersedia.</string>
+    <string name="lock_step_3">3. Tatap lurus ke kamera dan pastikan mata Anda terlihat jelas.</string>
+    <string name="lock_step_4">4. Ikuti instruksi tambahan, seperti mengedipkan mata atau tersenyum.</string>
+    <string name="lock_privacy_note">Verifikasi diproses oleh sistem Android di perangkat ini. Tidak ada foto atau data wajah yang dikirim ke server BalanceBook.</string>
+    <string name="lock_verify_now">Verifikasi Sekarang</string>
+    <string name="lock_sign_out">Keluar dari akun</string>
+    <string name="lock_prompt_subtitle">Tatap kamera atau gunakan sidik jari</string>
+    <string name="lbl_app_lock">Kunci Verifikasi Wajah</string>
+    <string name="lbl_app_lock_sub">Minta verifikasi wajah/sidik jari saat membuka aplikasi</string>
+
+    <string name="google_setup_message">Google menolak login (kode %3$d) karena sertifikat aplikasi ini belum terdaftar.
+
+Sidik jari APK yang terpasang:
+SHA-1: %1$s
+SHA-256: %2$s
+
+Cara mengaktifkan (2 menit):
+1. Buka Firebase Console → Project settings → Your apps → com.kelas.balancebook
+2. Klik Add fingerprint, tempel SHA-1 di atas (ulangi untuk SHA-256)
+3. Unduh google-services.json baru, timpa app/google-services.json, lalu build ulang.
+
+Alternatif tanpa build ulang: Google Cloud Console → APIs &amp; Services → Credentials → OAuth client Android untuk com.kelas.balancebook → tambahkan SHA-1 yang sama.</string>
+</resources>

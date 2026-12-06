@@ -1,0 +1,47 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+BalanceBookFe/app/google-services.json
+
+# Logs, crash dumps & local debug artifacts
+*.log
+hs_err_pid*.log
+replay_pid*.log
+crash_filtered.txt
+BalanceBookBe/ctx.html
+
+# Local databases
+*.sqlite
+*.sqlite*
+
+# Backend dependencies & compiled assets
+BalanceBookBe/vendor/
+BalanceBookBe/node_modules/
+BalanceBookBe/public/build/
+BalanceBookBe/public/hot
+BalanceBookBe/public/storage
+BalanceBookBe/.phpunit.result.cache
+BalanceBookBe/.phpunit.cache/
+BalanceBookBe/storage/*.key
+BalanceBookBe/storage/pail/
+
+# Android / Gradle build & machine-specific files
+BalanceBookFe/.gradle/
+BalanceBookFe/.kotlin/
+BalanceBookFe/build/
+BalanceBookFe/app/build/
+BalanceBookFe/local.properties
+BalanceBookFe/captures/
+BalanceBookFe/.externalNativeBuild/
+BalanceBookFe/.cxx/
+
+# IDE & OS
+.idea/
+.vscode/
+.fleet/
+.nova/
+.zed/
+*.iml
+.DS_Store
+Thumbs.db

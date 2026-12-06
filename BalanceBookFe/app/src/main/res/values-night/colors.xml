@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  PALET MODE GELAP.
+  Nama color HARUS sama dengan res/values/colors.xml; Android memilih file ini
+  otomatis saat mode gelap aktif. Ini sumber warna gelap satu-satunya.
+-->
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Brand: emerald -->
+    <color name="colorPrimary">#10B981</color>
+    <color name="colorPrimaryDark">#059669</color>
+    <color name="colorPrimaryLight">#34D399</color>
+    <color name="colorPrimaryAlpha10">#1A10B981</color>
+    <color name="colorSecondary">#38BDF8</color>
+    <color name="colorIncome">#34D399</color>
+    <color name="colorExpense">#FB7185</color>
+
+    <!-- Canvas / surfaces (gelap) -->
+    <color name="colorBackground">#0F141C</color>
+    <color name="colorSurface">#1A222C</color>
+    <color name="colorCardBackground">#1A222C</color>
+    <color name="colorFooterBg">#0F141C</color>
+    <color name="colorSurfaceElevated">#141B24</color>
+    <color name="colorBorder">#1E293B</color>
+    <color name="colorBorderSoft">#263141</color>
+    <color name="colorSpinnerHighlight">#334155</color>
+    <color name="colorHint">#94A3B8</color>
+
+    <!-- Tipografi -->
+    <color name="colorTextPrimary">#FFFFFF</color>
+    <color name="colorTextSecondary">#94A3B8</color>
+
+    <!-- Garis pemisah -->
+    <color name="colorDivider">#1E293B</color>
+
+    <!-- Tint lembut (gelap) -->
+    <color name="colorIncomeLight">#14251F</color>
+    <color name="colorExpenseLight">#2A161C</color>
+    <color name="colorEmeraldTint">#16302A</color>
+    <color name="colorRoseTint">#2A161C</color>
+    <color name="colorSkyTint">#122430</color>
+    <color name="colorGlass">#14FFFFFF</color>
+    <color name="colorGlowTeal">#6634D399</color>
+    <color name="colorGlowEmerald">#3310B981</color>
+
+    <!-- Saldo highlight -->
+    <color name="colorBalanceAccent">#38BDF8</color>
+    <color name="colorBalanceAccentDark">#0EA5E9</color>
+    <color name="colorBalanceBg">#10202C</color>
+
+    <!-- Donut chart -->
+    <color name="colorChartRent">#38BDF8</color>
+    <color name="colorChartFood">#FB7185</color>
+    <color name="colorChartTravel">#FBBF24</color>
+    <color name="colorChartOthers">#818CF8</color>
+
+    <!-- Tombol aksi sekunder -->
+    <color name="colorActionDark">#0B1017</color>
+
+    <!-- Latar ikon kategori -->
+    <color name="colorBgAmber">#2A2418</color>
+    <color name="colorBgIndigo">#1E2338</color>
+    <color name="colorAmber">#FBBF24</color>
+    <color name="colorIndigo">#818CF8</color>
+
+    <!-- Palet kategori lanjutan -->
+    <color name="colorBgOrange">#2A1C12</color>
+    <color name="colorOrange">#FB923C</color>
+    <color name="colorBgEmerald">#12291F</color>
+    <color name="colorEmerald">#34D399</color>
+    <color name="colorBgBlue">#132234</color>
+    <color name="colorBlue">#60A5FA</color>
+    <color name="colorBgPurple">#211A2E</color>
+    <color name="colorPurple">#C084FC</color>
+    <color name="colorBgCyan">#10262A</color>
+    <color name="colorCyan">#22D3EE</color>
+
+    <!-- Status anggaran -->
+    <color name="colorWarning">#FBBF24</color>
+    <color name="colorWarningBg">#2A1F12</color>
+    <color name="colorDanger">#FB7185</color>
+    <color name="colorDangerBg">#2A1517</color>
+    <color name="colorBgRed">#2A1518</color>
+    <color name="colorBgOrangeLight">#2A1C12</color>
+
+    <!-- Bar chart -->
+    <color name="colorIncomeBar">#10B981</color>
+    <color name="colorExpenseBar">#FB7185</color>
+    <color name="colorSavingsBar">#FDE68A</color>
+    <color name="colorNetPositive">#34D399</color>
+    <color name="colorExpenseBadgeBg">#2A1518</color>
+    <color name="colorExpenseBadgeText">#FB7185</color>
+    <color name="colorIndigoBar">#818CF8</color>
+
+    <!-- Token tambahan UI modern (sinkron dengan values) -->
+    <color name="colorGlowIconBg">#12212C</color>
+    <color name="colorLogoutBorder">#4C1D28</color>
+    <color name="colorSecurityCardBg">#12231E</color>
+    <color name="colorSecurityCardBorder">#1F4438</color>
+    <color name="colorChipInactiveStroke">#263141</color>
+    <color name="colorHeroAccent">#6EE7B7</color>
+    <color name="colorStrengthNeutral">#263141</color>
+
+    <!-- Kompatibilitas nama lama -->
+    <color name="colorSurfaceDark">#1A222C</color>
+    <color name="colorBackgroundDark">#0F141C</color>
+    <color name="colorDividerDark">#1E293B</color>
+    <color name="colorTextPrimaryDark">#FFFFFF</color>
+    <color name="colorTextSecondaryDark">#94A3B8</color>
+</resources>
