@@ -86,6 +86,7 @@ Seluruh migrasi berada di `BalanceBookBe/database/migrations/`.
 | `api_token` | `VARCHAR(64)` (UNIQUE, nullable) | `sha256` dari Bearer token mobile aktif |
 | `currency` | `VARCHAR(10)` | Default `'IDR'` |
 | `dark_mode` | `BOOLEAN` | Default `false` |
+| `is_admin` | `BOOLEAN` | Default `false` (hak akses panel Filament `/admin`) |
 | `created_at` / `updated_at` | `TIMESTAMP` | Timestamps |
 
 ### Tabel `wallets`

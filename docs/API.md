@@ -363,6 +363,20 @@ Semua endpoint transaksi hanya mengakses milik user yang sedang login. Akses ke 
 
 ---
 
+### 3.2b Daftar Kategori Transaksi
+`GET /api/transactions/categories` *(Terproteksi `auth.api`)*
+
+Mengembalikan daftar kategori unik (terurut alfabetis) dari seluruh transaksi milik pengguna aktif untuk mengisi filter kategori secara ringan.
+
+**Response `200 OK`:**
+```json
+{
+  "categories": ["Belanja", "Gaji", "Makanan & Minuman", "Transportasi"]
+}
+```
+
+---
+
 ### 3.3 Detail Transaksi
 `GET /api/transactions/{id}` *(Terproteksi `auth.api`, `{id}` numerik)*
 

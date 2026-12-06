@@ -15,7 +15,7 @@ class AdminLocaleTest extends TestCase
 
     public function test_admin_pages_are_in_indonesian(): void
     {
-        $admin = User::factory()->create();
+        $admin = User::factory()->admin()->create();
 
         $this->actingAs($admin)
             ->get('/admin')

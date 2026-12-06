@@ -37,4 +37,10 @@ class Transaction extends Model
     {
         return $this->belongsTo(Wallet::class);
     }
+
+    /** Escape karakter wildcard LIKE agar input user tidak mengubah semantik pencarian. */
+    public static function escapeLike(string $value): string
+    {
+        return str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $value);
+    }
 }

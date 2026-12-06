@@ -22,7 +22,7 @@ class KelolaKeuanganTest extends TestCase
     {
         parent::setUp();
 
-        $this->user = User::factory()->create(['name' => 'Admin BalanceBook']);
+        $this->user = User::factory()->admin()->create(['name' => 'Admin BalanceBook']);
         $this->wallet = Wallet::query()->create([
             'name' => 'Bank Utama',
             'type' => 'bank',

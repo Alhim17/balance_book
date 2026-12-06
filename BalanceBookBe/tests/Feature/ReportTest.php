@@ -72,6 +72,33 @@ class ReportTest extends TestCase
         $this->assertSame(100000.0, (float) $april['amount']);
     }
 
+    public function test_monthly_and_quarterly_timelines_include_previous_buckets(): void
+    {
+        $auth = $this->actingAsApiUser();
+        Carbon::setTestNow(Carbon::parse('2026-04-15'));
+
+        Transaction::factory()->expense()->create([
+            'user_id' => $auth['user']->id,
+            'amount' => 75000,
+            'transaction_date' => '2026-03-10',
+        ]);
+        Transaction::factory()->expense()->create([
+            'user_id' => $auth['user']->id,
+            'amount' => 120000,
+            'transaction_date' => '2025-11-20',
+        ]);
+
+        $monthly = $this->getJson('/api/reports/overview?period=monthly', $auth['headers'])->assertOk();
+        $marchBucket = collect($monthly->json('report.timeline'))->firstWhere('month_key', '2026-03');
+        $this->assertSame(75000.0, (float) ($marchBucket['amount'] ?? 0));
+
+        $quarterly = $this->getJson('/api/reports/overview?period=quarterly', $auth['headers'])->assertOk();
+        $q1Bucket = collect($quarterly->json('report.timeline'))->firstWhere('month_key', 'Q1 2026');
+        $q4Bucket = collect($quarterly->json('report.timeline'))->firstWhere('month_key', 'Q4 2025');
+        $this->assertSame(75000.0, (float) ($q1Bucket['amount'] ?? 0));
+        $this->assertSame(120000.0, (float) ($q4Bucket['amount'] ?? 0));
+    }
+
     public function test_baseline_zero_yields_null_and_is_new(): void
     {
         $auth = $this->actingAsApiUser();

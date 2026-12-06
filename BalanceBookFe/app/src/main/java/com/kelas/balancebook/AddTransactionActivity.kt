@@ -15,7 +15,9 @@ import com.kelas.balancebook.data.remote.ApiClient
 import com.kelas.balancebook.data.remote.CreateTransactionRequest
 import com.kelas.balancebook.databinding.ActivityAddTransactionBinding
 import com.kelas.balancebook.util.ApiErrorParser
+import com.kelas.balancebook.util.AppLock
 import com.kelas.balancebook.util.AuthErrorHandler
+import com.kelas.balancebook.util.BiometricAuth
 import com.kelas.balancebook.util.CurrencyUtils
 import com.kelas.balancebook.util.ThemeManager
 import com.kelas.balancebook.util.applySystemBarInsets
@@ -80,6 +82,21 @@ class AddTransactionActivity : AppCompatActivity() {
 
         binding.btnDelete.setOnClickListener {
             confirmDelete()
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (AppLock.isEnabled(this) && AppLock.shouldLock(this) &&
+            BiometricAuth.availability(this) == BiometricAuth.Availability.READY
+        ) {
+            BiometricAuth.authenticate(
+                activity = this,
+                title = getString(R.string.lock_title),
+                subtitle = getString(R.string.lock_prompt_subtitle),
+                onSuccess = { AppLock.markUnlocked(this) },
+                onError = { finish() },
+            )
         }
     }
 
@@ -151,7 +168,11 @@ class AddTransactionActivity : AppCompatActivity() {
 
         val amount = intent.getDoubleExtra(EXTRA_AMOUNT, 0.0)
         if (amount > 0) {
-            binding.etAmount.setText(NumberFormat.getInstance(Locale("id", "ID")).format(amount.toLong()))
+            val formatted = NumberFormat.getInstance(Locale.forLanguageTag("id-ID")).apply {
+                minimumFractionDigits = 0
+                maximumFractionDigits = 2
+            }.format(amount)
+            binding.etAmount.setText(formatted)
         }
 
         intent.getStringExtra(EXTRA_NOTE)?.let { note ->
@@ -168,6 +189,12 @@ class AddTransactionActivity : AppCompatActivity() {
 
     private fun showDatePicker() {
         val calendar = Calendar.getInstance()
+        runCatching {
+            SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(selectedDateApi)
+        }.getOrNull()?.let { parsed ->
+            calendar.time = parsed
+        }
+
         DatePickerDialog(
             this,
             R.style.Theme_BalanceBook_DatePickerDialog,
@@ -178,20 +205,22 @@ class AddTransactionActivity : AppCompatActivity() {
             calendar.get(Calendar.YEAR),
             calendar.get(Calendar.MONTH),
             calendar.get(Calendar.DAY_OF_MONTH)
-        ).show()
+        ).apply {
+            datePicker.maxDate = System.currentTimeMillis()
+        }.show()
     }
 
     private fun updateDateField(calendar: Calendar) {
-        selectedDateApi = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(calendar.time)
-        binding.etDate.setText(SimpleDateFormat("dd MMMM yyyy", Locale("id", "ID")).format(calendar.time))
+        selectedDateApi = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(calendar.time)
+        binding.etDate.setText(SimpleDateFormat("dd MMMM yyyy", Locale.forLanguageTag("id-ID")).format(calendar.time))
     }
 
     private fun renderDateLabel(apiDate: String) {
         val parsed = runCatching {
-            SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).parse(apiDate)
+            SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(apiDate)
         }.getOrNull() ?: return
 
-        binding.etDate.setText(SimpleDateFormat("dd MMMM yyyy", Locale("id", "ID")).format(parsed))
+        binding.etDate.setText(SimpleDateFormat("dd MMMM yyyy", Locale.forLanguageTag("id-ID")).format(parsed))
     }
 
     private fun validateInputs(): Boolean {

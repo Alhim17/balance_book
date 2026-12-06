@@ -222,7 +222,8 @@
                             android:text="@string/forgot"
                             android:textColor="@color/colorPrimary"
                             android:textSize="12sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            android:visibility="gone" />
 
                     </LinearLayout>
 

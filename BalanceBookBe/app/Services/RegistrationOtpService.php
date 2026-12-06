@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Mail\RegistrationOtpMail;
 use App\Models\RegistrationOtp;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -37,6 +38,8 @@ class RegistrationOtpService
         $expiryMinutes = max(1, (int) config('otp.expiry_minutes', 5));
         $resendSeconds = max(0, (int) config('otp.resend_seconds', 60));
         $maxResends = max(1, (int) config('otp.max_resends', 5));
+
+        RegistrationOtp::query()->where('expires_at', '<', now())->delete();
 
         $existing = RegistrationOtp::query()->where('email', $email)->first();
 
@@ -124,62 +127,57 @@ class RegistrationOtpService
         $email = $this->normalizeEmail($email);
         $maxAttempts = max(1, (int) config('otp.max_attempts', 5));
 
-        $record = RegistrationOtp::query()->where('email', $email)->first();
+        // Commit increment/delete sebelum melempar ValidationException agar percobaan salah tidak ter-rollback.
+        $outcome = DB::transaction(function () use ($email, $code, $maxAttempts): array {
+            $record = RegistrationOtp::query()->where('email', $email)->lockForUpdate()->first();
 
-        if (! $record) {
-            throw ValidationException::withMessages([
-                'code' => 'Kode OTP tidak ditemukan. Silakan kirim ulang kode.',
-            ]);
-        }
-
-        if ($record->expires_at->isPast()) {
-            $record->delete();
-
-            throw ValidationException::withMessages([
-                'code' => 'Kode OTP sudah kedaluwarsa. Silakan kirim ulang kode.',
-            ]);
-        }
-
-        if (! Hash::check($code, $record->code_hash)) {
-            $record->increment('attempts');
-            $remaining = $maxAttempts - $record->attempts;
-
-            if ($remaining <= 0) {
-                $record->delete();
-
-                throw ValidationException::withMessages([
-                    'code' => 'Terlalu banyak kode salah. Silakan kirim ulang kode.',
-                ]);
+            if (! $record) {
+                return ['error' => ['code' => 'Kode OTP tidak ditemukan. Silakan kirim ulang kode.']];
             }
 
-            throw ValidationException::withMessages([
-                'code' => "Kode OTP salah. Sisa percobaan: {$remaining}.",
-            ]);
-        }
+            if ($record->expires_at->isPast()) {
+                $record->delete();
 
-        // Email sudah dipakai akun lain selama proses OTP berjalan.
-        if (User::query()->where('email', $email)->exists()) {
+                return ['error' => ['code' => 'Kode OTP sudah kedaluwarsa. Silakan kirim ulang kode.']];
+            }
+
+            if (! Hash::check($code, $record->code_hash)) {
+                $record->increment('attempts');
+                $remaining = $maxAttempts - $record->attempts;
+
+                if ($remaining <= 0) {
+                    $record->delete();
+
+                    return ['error' => ['code' => 'Terlalu banyak kode salah. Silakan kirim ulang kode.']];
+                }
+
+                return ['error' => ['code' => "Kode OTP salah. Sisa percobaan: {$remaining}."]];
+            }
+
+            if (User::query()->where('email', $email)->exists()) {
+                $record->delete();
+
+                return ['error' => ['email' => 'Email ini sudah terdaftar. Silakan masuk.']];
+            }
+
+            $user = User::query()->create([
+                'name' => $record->name,
+                'email' => $record->email,
+                'password' => $record->password, // sudah di-hash saat request()
+            ]);
+
+            $user->forceFill(['email_verified_at' => now()])->save();
+            $user->refresh();
             $record->delete();
 
-            throw ValidationException::withMessages([
-                'email' => 'Email ini sudah terdaftar. Silakan masuk.',
-            ]);
+            return ['user' => $user];
+        });
+
+        if (isset($outcome['error'])) {
+            throw ValidationException::withMessages($outcome['error']);
         }
 
-        $user = User::query()->create([
-            'name' => $record->name,
-            'email' => $record->email,
-            'password' => $record->password, // sudah di-hash saat request()
-        ]);
-
-        // Tandai email sudah terbukti milik pendaftar.
-        $user->forceFill(['email_verified_at' => now()])->save();
-        $user->refresh();
-
-        // Kode sekali pakai: hapus agar tidak bisa dipakai ulang.
-        $record->delete();
-
-        return $user;
+        return $outcome['user'];
     }
 
     /** Kode acak 6 digit (cryptographically secure). */

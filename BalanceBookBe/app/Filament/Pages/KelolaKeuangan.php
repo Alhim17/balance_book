@@ -132,7 +132,7 @@ class KelolaKeuangan extends Page
             'category' => ['required', 'string', 'max:120'],
             'wallet_id' => ['nullable', 'exists:wallets,id'],
             'user_id' => ['required', 'exists:users,id'],
-            'transaction_date' => ['required', 'date'],
+            'transaction_date' => ['required', 'date', 'before_or_equal:today'],
         ], [], [
             'type' => 'Tipe transaksi',
             'amount' => 'Nominal',
@@ -220,6 +220,8 @@ class KelolaKeuangan extends Page
 
     public function deleteAll(): void
     {
+        abort_unless(auth()->user()?->is_admin, 403);
+
         $deleted = Transaction::query()->delete();
 
         $this->cancelEdit();
@@ -266,7 +268,7 @@ class KelolaKeuangan extends Page
         return Transaction::query()
             ->with(['user:id,name', 'wallet:id,name,type'])
             ->when($this->search !== '', function ($query): void {
-                $term = '%'.trim($this->search).'%';
+                $term = '%'.Transaction::escapeLike(trim($this->search)).'%';
 
                 $query->where(function ($query) use ($term): void {
                     $query

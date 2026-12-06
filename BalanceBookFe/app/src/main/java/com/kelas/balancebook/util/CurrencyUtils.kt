@@ -7,12 +7,11 @@ object CurrencyUtils {
     // Aplikasi dikunci ke IDR (keputusan produk). Parameter currencyCode dipertahankan
     // agar signature pemanggil tidak berubah, tetapi selalu diformat sebagai Rupiah.
     fun format(amount: Double, @Suppress("UNUSED_PARAMETER") currencyCode: String?): String {
-        val formatter = NumberFormat.getInstance(Locale.forLanguageTag("id-ID"))
-        return "Rp ${formatter.format(amount.toLong())}"
-    }
-
-    fun formatIdr(amount: Double): String {
-        return format(amount, "IDR")
+        val formatter = NumberFormat.getInstance(Locale.forLanguageTag("id-ID")).apply {
+            minimumFractionDigits = 0
+            maximumFractionDigits = 2
+        }
+        return "Rp ${formatter.format(amount)}"
     }
 
     /**

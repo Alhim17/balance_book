@@ -147,29 +147,6 @@ class SettingsFragment : Fragment() {
         }
     }
 
-    private fun updateSettings(
-        currency: String? = null,
-        name: String? = null,
-        darkMode: Boolean? = null,
-        onFailure: (() -> Unit)? = null
-    ) {
-        viewLifecycleOwner.lifecycleScope.launch {
-            // retryOnNetworkError: adb reverse kadang menutup koneksi pertama.
-            retryOnNetworkError {
-                val response = ApiClient.service(requireContext()).updateSettings(
-                    UpdateSettingsRequest(name = name, currency = currency, darkMode = darkMode)
-                )
-                SessionManager.saveUser(requireContext(), response.user)
-                setCurrencySubtitle(response.user.currency)
-            }.onFailure {
-                onFailure?.invoke()
-                if (!AuthErrorHandler.handleIfUnauthorized(requireContext(), it)) {
-                    Toast.makeText(requireContext(), "Gagal update pengaturan", Toast.LENGTH_SHORT).show()
-                }
-            }
-        }
-    }
-
     /**
      * Aktifkan/nonaktifkan kunci aplikasi.
      *
@@ -224,6 +201,7 @@ class SettingsFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             runCatching {
                 val response = ApiClient.service(requireContext()).exportCsv()
+                if (response.code() == 401) throw retrofit2.HttpException(response)
                 if (!response.isSuccessful) error("Export gagal")
                 val body = response.body() ?: error("File CSV kosong")
                 val fileName = "balancebook-transactions-${SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(Date())}.csv"
@@ -308,16 +286,8 @@ class SettingsFragment : Fragment() {
 
             FirebaseAuth.getInstance().signOut()
 
-            val webClientId = getString(R.string.google_web_client_id)
-            if (!webClientId.startsWith("YOUR_WEB_CLIENT_ID")) {
-                val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-                    .requestEmail()
-                    .requestIdToken(webClientId)
-                    .build()
-
-                runCatching {
-                    GoogleSignIn.getClient(requireContext(), gso).signOut()
-                }
+            runCatching {
+                GoogleSignIn.getClient(requireContext(), GoogleSignInOptions.DEFAULT_SIGN_IN).signOut()
             }
 
             SessionManager.clear(requireContext())

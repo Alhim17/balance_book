@@ -1,6 +1,6 @@
 package com.kelas.balancebook.util
 
-import org.json.JSONObject
+import com.google.gson.JsonParser
 import retrofit2.HttpException
 
 /**
@@ -55,17 +55,16 @@ object ApiErrorParser {
     /** Ambil field error pertama bila ada (lebih spesifik daripada `message` umum). */
     private fun extractMessage(rawBody: String): String? {
         return runCatching {
-            val json = JSONObject(rawBody)
+            val json = JsonParser.parseString(rawBody).asJsonObject
 
-            val errors = json.optJSONObject("errors")
-            if (errors != null && errors.length() > 0) {
-                val firstKey = errors.keys().asSequence().firstOrNull()
-                val arr = firstKey?.let { errors.optJSONArray(it) }
-                val firstMsg = arr?.optString(0)
+            val errors = json.getAsJsonObject("errors")
+            if (errors != null && errors.size() > 0) {
+                val firstMsg = errors.entrySet().firstOrNull()
+                    ?.value?.asJsonArray?.firstOrNull()?.asString
                 if (!firstMsg.isNullOrBlank()) return@runCatching firstMsg
             }
 
-            json.optString("message").takeIf { it.isNotBlank() }
+            json.get("message")?.takeIf { !it.isJsonNull }?.asString?.takeIf { it.isNotBlank() }
         }.getOrNull()
     }
 }

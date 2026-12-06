@@ -45,8 +45,8 @@ interface BalanceBookApi {
     @GET("transactions/recent")
     suspend fun recentTransactions(@Query("limit") limit: Int = 5): TransactionListResponse
 
-    @GET("transactions/{id}")
-    suspend fun transaction(@Path("id") id: Long): TransactionResponse
+    @GET("transactions/categories")
+    suspend fun transactionCategories(): CategoryListResponse
 
     @POST("transactions")
     suspend fun createTransaction(@Body request: CreateTransactionRequest): CreateTransactionResponse
@@ -56,9 +56,6 @@ interface BalanceBookApi {
 
     @DELETE("transactions/{id}")
     suspend fun deleteTransaction(@Path("id") id: Long): MessageResponse
-
-    @GET("settings")
-    suspend fun settings(): SettingsResponse
 
     @PATCH("settings")
     suspend fun updateSettings(@Body request: UpdateSettingsRequest): UpdateSettingsResponse

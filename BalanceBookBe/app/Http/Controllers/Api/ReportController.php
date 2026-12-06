@@ -98,10 +98,12 @@ class ReportController extends Controller
     private function buildTimeline($user, string $period, Carbon $start, Carbon $end): array
     {
         $buckets = $this->timelineBuckets($period, $start, $end);
+        $firstKey = $buckets[0]['keys'][0] ?? $start->format('Y-m');
+        $timelineStart = Carbon::createFromFormat('Y-m', $firstKey)->startOfMonth();
 
         $totals = $user->transactions()
             ->where('type', 'expense')
-            ->whereDate('transaction_date', '>=', $start->toDateString())
+            ->whereDate('transaction_date', '>=', $timelineStart->toDateString())
             ->whereDate('transaction_date', '<=', $end->toDateString())
             ->selectRaw($this->monthKeyExpression().', SUM(amount) as total')
             ->groupBy('month_key')

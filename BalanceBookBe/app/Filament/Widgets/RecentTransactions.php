@@ -50,7 +50,7 @@ class RecentTransactions extends Widget
         return Transaction::query()
             ->with(['user:id,name', 'wallet:id,name'])
             ->when($this->search !== '', function ($query): void {
-                $term = '%'.trim($this->search).'%';
+                $term = '%'.Transaction::escapeLike(trim($this->search)).'%';
 
                 $query->where(function ($query) use ($term): void {
                     $query

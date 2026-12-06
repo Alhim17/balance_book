@@ -155,6 +155,21 @@ class TransactionTest extends TestCase
         $this->assertDatabaseHas('transactions', ['id' => $tx->id, 'category' => 'Transport']);
     }
 
+    public function test_categories_returns_sorted_distinct_own_categories(): void
+    {
+        $auth = $this->actingAsApiUser();
+        Transaction::factory()->create(['user_id' => $auth['user']->id, 'category' => 'Transport']);
+        Transaction::factory()->create(['user_id' => $auth['user']->id, 'category' => 'Food']);
+        Transaction::factory()->create(['user_id' => $auth['user']->id, 'category' => 'Food']);
+        Transaction::factory()->create(['category' => 'OtherUsersCategory']);
+
+        $this->getJson('/api/transactions/categories', $auth['headers'])
+            ->assertOk()
+            ->assertExactJson([
+                'categories' => ['Food', 'Transport'],
+            ]);
+    }
+
     public function test_update_other_users_transaction_returns_404(): void
     {
         $auth = $this->actingAsApiUser();

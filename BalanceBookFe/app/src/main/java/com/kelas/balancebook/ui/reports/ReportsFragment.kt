@@ -25,6 +25,7 @@ import kotlin.math.roundToInt
 class ReportsFragment : Fragment() {
     private var currentPeriod: String = "monthly"
     private var latestReport: ReportDto? = null
+    private var skipNextResume: Boolean = false
 
 
     private var _binding: FragmentReportsBinding? = null
@@ -42,10 +43,18 @@ class ReportsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        skipNextResume = true
         setupPeriodToggle()
         setupClickListeners()
-        // Catatan: loadReport() TIDAK dipanggil di sini — setupPeriodToggle() sudah
-        // memanggil selectPeriod(0) yang memicu satu request. (Menghapus double request.)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (skipNextResume) {
+            skipNextResume = false
+        } else {
+            loadReport()
+        }
     }
 
     private fun setupPeriodToggle() {

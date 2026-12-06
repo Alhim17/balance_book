@@ -23,7 +23,7 @@ class AdminDashboardTest extends TestCase
     {
         parent::setUp();
 
-        $this->user = User::factory()->create(['name' => 'Ibrahim']);
+        $this->user = User::factory()->admin()->create(['name' => 'Ibrahim']);
         $this->actingAs($this->user);
 
         Transaction::factory()->income()->create([
@@ -46,6 +46,15 @@ class AdminDashboardTest extends TestCase
     public function test_dashboard_page_loads(): void
     {
         $this->get('/admin')->assertOk();
+    }
+
+    public function test_non_admin_user_cannot_access_admin_panel(): void
+    {
+        $regularUser = User::factory()->create(['name' => 'Regular User']);
+
+        $this->actingAs($regularUser)
+            ->get('/admin')
+            ->assertStatus(403);
     }
 
     public function test_header_has_brand_profile_and_logout_button(): void

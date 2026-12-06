@@ -24,6 +24,10 @@ class AuthController extends Controller
      */
     public function register(Request $request): JsonResponse
     {
+        if ($request->has('email')) {
+            $request->merge(['email' => strtolower(trim((string) $request->input('email')))]);
+        }
+
         $payload = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
@@ -126,7 +130,13 @@ class AuthController extends Controller
         $tokenInfo = $tokenInfoResponse->json();
         $googleClientId = config('services.google.client_id');
 
-        if (! empty($googleClientId) && ($tokenInfo['aud'] ?? null) !== $googleClientId) {
+        if (empty($googleClientId)) {
+            return response()->json([
+                'message' => 'Login Google belum dikonfigurasi di server',
+            ], 503);
+        }
+
+        if (($tokenInfo['aud'] ?? null) !== $googleClientId) {
             return response()->json([
                 'message' => 'Client Google tidak sesuai',
             ], 422);
@@ -138,8 +148,8 @@ class AuthController extends Controller
             ], 422);
         }
 
-        $email = $tokenInfo['email'] ?? null;
-        if (! $email) {
+        $email = strtolower(trim((string) ($tokenInfo['email'] ?? '')));
+        if ($email === '') {
             return response()->json([
                 'message' => 'Email dari Google tidak ditemukan',
             ], 422);
@@ -155,8 +165,16 @@ class AuthController extends Controller
             ]
         );
 
+        $dirty = false;
+        if ($user->email_verified_at === null) {
+            $user->forceFill(['email_verified_at' => now()]);
+            $dirty = true;
+        }
         if ($name !== '' && $user->name !== $name) {
             $user->name = $name;
+            $dirty = true;
+        }
+        if ($dirty) {
             $user->save();
         }
 

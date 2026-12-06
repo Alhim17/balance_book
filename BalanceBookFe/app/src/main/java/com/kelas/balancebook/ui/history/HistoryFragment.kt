@@ -16,6 +16,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
 import com.kelas.balancebook.AddTransactionActivity
 import com.kelas.balancebook.R
@@ -45,6 +46,11 @@ class HistoryFragment : Fragment() {
     private var toDateFilter: String? = null
 
     private var searchJob: Job? = null
+    private var currentPage = 1
+    private var lastPage = 1
+    private var totalItems = 0
+    private var isLoadingMore = false
+    private val loadedItems = mutableListOf<Transaction>()
 
     private val editLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -67,8 +73,19 @@ class HistoryFragment : Fragment() {
         adapter = TransactionAdapter(emptyList()) { transaction ->
             openEdit(transaction)
         }
-        binding.rvTransactions.layoutManager = LinearLayoutManager(requireContext())
+        val layoutManager = LinearLayoutManager(requireContext())
+        binding.rvTransactions.layoutManager = layoutManager
         binding.rvTransactions.adapter = adapter
+        binding.rvTransactions.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                if (dy <= 0 || isLoadingMore || currentPage >= lastPage) return
+                val totalCount = layoutManager.itemCount
+                val lastVisible = layoutManager.findLastVisibleItemPosition()
+                if (lastVisible >= totalCount - 5) {
+                    loadTransactions(page = currentPage + 1)
+                }
+            }
+        })
 
         updateUi(emptyList())
 
@@ -168,14 +185,17 @@ class HistoryFragment : Fragment() {
             putExtra(AddTransactionActivity.EXTRA_ID, transaction.id.toLong())
             putExtra(AddTransactionActivity.EXTRA_TYPE, if (transaction.isIncome) "income" else "expense")
             putExtra(AddTransactionActivity.EXTRA_CATEGORY, transaction.category)
-            putExtra(AddTransactionActivity.EXTRA_AMOUNT, transaction.amount.toDouble())
+            putExtra(AddTransactionActivity.EXTRA_AMOUNT, transaction.amount)
             putExtra(AddTransactionActivity.EXTRA_NOTE, transaction.note)
             putExtra(AddTransactionActivity.EXTRA_DATE, transaction.dateIso)
         }
         editLauncher.launch(intent)
     }
 
-    private fun loadTransactions() {
+    private fun loadTransactions(page: Int = 1) {
+        if (page > 1 && isLoadingMore) return
+        if (page > 1) isLoadingMore = true
+
         viewLifecycleOwner.lifecycleScope.launch {
             runCatching {
                 val search = binding.etSearch.text?.toString()?.trim().orEmpty()
@@ -186,26 +206,28 @@ class HistoryFragment : Fragment() {
                 categoryFilter?.let { options["category"] = it }
                 fromDateFilter?.let { options["from"] = it }
                 toDateFilter?.let { options["to"] = it }
-                options["per_page"] = "200"
+                options["page"] = page.toString()
+                options["per_page"] = "30"
 
                 val response = ApiClient.service(requireContext()).transactions(options)
-                val items = response.transactions.map { TransactionUiMapper.map(it) }
-                updateUi(items)
-                renderFilterChips()
+                val mapped = response.transactions.map { TransactionUiMapper.map(it) }
+
+                if (page == 1) loadedItems.clear()
+                loadedItems.addAll(mapped)
 
                 val meta = response.meta
-                if (meta != null && meta.total > items.size) {
-                    Toast.makeText(
-                        requireContext(),
-                        "Menampilkan ${items.size} dari ${meta.total} transaksi",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
+                currentPage = meta?.page ?: page
+                lastPage = meta?.lastPage ?: page
+                totalItems = meta?.total ?: loadedItems.size
+
+                updateUi(loadedItems.toList())
+                renderFilterChips()
             }.onFailure {
                 if (!AuthErrorHandler.handleIfUnauthorized(requireContext(), it)) {
                     Toast.makeText(requireContext(), ApiErrorParser.parse(it), Toast.LENGTH_SHORT).show()
                 }
             }
+            isLoadingMore = false
         }
     }
 
@@ -258,20 +280,15 @@ class HistoryFragment : Fragment() {
         binding.tvHistorySummary.text = if (items.isEmpty()) {
             "Tidak ada transaksi cocok"
         } else {
-            "Menampilkan ${items.size} transaksi · ketuk untuk edit"
+            val totalLabel = if (totalItems > items.size) " dari $totalItems" else ""
+            "Menampilkan ${items.size}$totalLabel transaksi · ketuk untuk edit"
         }
     }
 
     private fun showCategoryMenu() {
-        // Ambil daftar kategori dari server (bukan dari data yang terpotong di memori).
         viewLifecycleOwner.lifecycleScope.launch {
             val categories = runCatching {
-                ApiClient.service(requireContext())
-                    .transactions(linkedMapOf("per_page" to "200"))
-                    .transactions
-                    .map { it.category }
-                    .distinct()
-                    .sorted()
+                ApiClient.service(requireContext()).transactionCategories().categories
             }.getOrDefault(emptyList())
 
             val popup = PopupMenu(requireContext(), binding.chipCategory)

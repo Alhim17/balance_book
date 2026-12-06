@@ -17,9 +17,11 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        // URL backend default untuk build "release" (produksi).
-        // Override di buildType debug di bawah agar bisa jalan lewat adb reverse.
-        buildConfigField("String", "API_BASE_URL", "\"https://balancebook.example.com/api/\"")
+        // URL backend default untuk build "release" (produksi), bisa di-override via -PBALANCEBOOK_API_BASE_URL=...
+        val releaseApiBaseUrl = (project.findProperty("BALANCEBOOK_API_BASE_URL") as? String)
+            ?.takeIf { it.isNotBlank() }
+            ?: "https://balancebook.example.com/api/"
+        buildConfigField("String", "API_BASE_URL", "\"$releaseApiBaseUrl\"")
     }
 
     buildTypes {
@@ -39,7 +41,8 @@ android {
             buildConfigField("boolean", "API_USE_ADB_REVERSE", "true")
         }
         getByName("release") {  // ← fix syntax untuk .kts
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

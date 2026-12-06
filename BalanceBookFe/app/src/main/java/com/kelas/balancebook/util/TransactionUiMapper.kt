@@ -1,7 +1,6 @@
 package com.kelas.balancebook.util
 
 import com.kelas.balancebook.R
-import com.kelas.balancebook.data.remote.TopCategoryDto
 import com.kelas.balancebook.data.remote.TransactionDto
 import com.kelas.balancebook.model.Transaction
 import java.text.SimpleDateFormat
@@ -9,7 +8,7 @@ import java.util.Locale
 
 object TransactionUiMapper {
     private val apiDateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US)
-    private val uiDateFormat = SimpleDateFormat("d MMM yyyy", Locale("id", "ID"))
+    private val uiDateFormat = SimpleDateFormat("d MMM yyyy", Locale.forLanguageTag("id-ID"))
 
     /** Tanggal ISO dari API (yyyy-MM-dd) -> tampilan Indonesia, mis. "30 Nov 2026". */
     private fun formatDate(raw: String?): String {
@@ -49,15 +48,11 @@ object TransactionUiMapper {
             note = dto.note ?: "-",
             date = formatDate(dto.transactionDate),
             dateIso = dto.transactionDate,
-            amount = dto.amount.toLong(),
+            amount = dto.amount,
             isIncome = dto.type == "income",
             iconRes = iconRes,
             iconBgRes = iconBgRes,
             iconTintRes = iconTintRes
         )
-    }
-
-    fun asMapByCategory(categories: List<TopCategoryDto>): Map<String, TopCategoryDto> {
-        return categories.associateBy { it.category.lowercase() }
     }
 }

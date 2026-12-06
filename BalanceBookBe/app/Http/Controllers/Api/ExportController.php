@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Transaction;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -25,7 +26,7 @@ class ExportController extends Controller
             ->latest('id');
 
         if (! empty($payload['search'])) {
-            $search = $this->escapeLike($payload['search']);
+            $search = Transaction::escapeLike($payload['search']);
             $query->where(function ($builder) use ($search) {
                 $builder->where('category', 'like', "%{$search}%")
                     ->orWhere('note', 'like', "%{$search}%");
@@ -65,8 +66,8 @@ class ExportController extends Controller
                     $transaction->id,
                     $transaction->transaction_date?->toDateString() ?? '',
                     $transaction->type,
-                    $transaction->category,
-                    $transaction->note ?? '',
+                    $this->csvCell($transaction->category),
+                    $this->csvCell($transaction->note ?? ''),
                     $transaction->amount,
                 ]);
             }
@@ -77,9 +78,13 @@ class ExportController extends Controller
         ]);
     }
 
-    /** Escape karakter wildcard LIKE agar input user tidak mengubah semantik filter. */
-    private function escapeLike(string $value): string
+    /** Cegah CSV formula injection saat dibuka di spreadsheet (Excel/Calc). */
+    private function csvCell(string $value): string
     {
-        return str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $value);
+        if ($value !== '' && in_array($value[0], ['=', '+', '-', '@', "\t", "\r"], true)) {
+            return "'".$value;
+        }
+
+        return $value;
     }
 }

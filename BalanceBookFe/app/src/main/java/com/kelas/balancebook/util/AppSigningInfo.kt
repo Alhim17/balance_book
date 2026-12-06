@@ -28,20 +28,33 @@ object AppSigningInfo {
             val pm = context.packageManager
             val packageName = context.packageName
 
-            val signatures = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                val info = pm.getPackageInfo(
-                    packageName,
-                    PackageManager.PackageInfoFlags.of(PackageManager.GET_SIGNING_CERTIFICATES.toLong())
-                )
-                val signingInfo = info.signingInfo
-                if (signingInfo?.hasMultipleSigners() == true) {
-                    signingInfo.apkContentsSigners
-                } else {
-                    signingInfo?.signingCertificateHistory ?: emptyArray()
+            val signatures = when {
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> {
+                    val info = pm.getPackageInfo(
+                        packageName,
+                        PackageManager.PackageInfoFlags.of(PackageManager.GET_SIGNING_CERTIFICATES.toLong())
+                    )
+                    val signingInfo = info.signingInfo
+                    if (signingInfo?.hasMultipleSigners() == true) {
+                        signingInfo.apkContentsSigners
+                    } else {
+                        signingInfo?.signingCertificateHistory ?: emptyArray()
+                    }
                 }
-            } else {
-                @Suppress("DEPRECATION")
-                pm.getPackageInfo(packageName, PackageManager.GET_SIGNATURES).signatures ?: emptyArray()
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.P -> {
+                    @Suppress("DEPRECATION")
+                    val info = pm.getPackageInfo(packageName, PackageManager.GET_SIGNING_CERTIFICATES)
+                    val signingInfo = info.signingInfo
+                    if (signingInfo?.hasMultipleSigners() == true) {
+                        signingInfo.apkContentsSigners
+                    } else {
+                        signingInfo?.signingCertificateHistory ?: emptyArray()
+                    }
+                }
+                else -> {
+                    @Suppress("DEPRECATION")
+                    pm.getPackageInfo(packageName, PackageManager.GET_SIGNATURES).signatures ?: emptyArray()
+                }
             }
 
             if (signatures.isEmpty()) return null

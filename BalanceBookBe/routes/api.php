@@ -28,6 +28,7 @@ Route::middleware('auth.api')->group(function () {
     Route::get('/transactions', [TransactionController::class, 'index']);
     Route::post('/transactions', [TransactionController::class, 'store']);
     Route::get('/transactions/recent', [TransactionController::class, 'recent']);
+    Route::get('/transactions/categories', [TransactionController::class, 'categories']);
 
     // PENTING: /recent harus terdaftar SEBELUM /{id} agar tidak tertangkap sebagai id.
     Route::get('/transactions/{id}', [TransactionController::class, 'show'])->whereNumber('id');

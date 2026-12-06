@@ -83,6 +83,10 @@ data class TransactionListMeta(
     val lastPage: Int = 1
 )
 
+data class CategoryListResponse(
+    val categories: List<String>
+)
+
 data class TransactionResponse(
     val transaction: TransactionDto
 )

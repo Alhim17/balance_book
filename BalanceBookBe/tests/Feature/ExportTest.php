@@ -63,4 +63,19 @@ class ExportTest extends TestCase
     {
         $this->get('/api/export/csv', ['Accept' => 'application/json'])->assertStatus(401);
     }
+
+    public function test_export_neutralizes_formula_injection(): void
+    {
+        $auth = $this->actingAsApiUser();
+        Transaction::factory()->create([
+            'user_id' => $auth['user']->id,
+            'category' => '=CMD()',
+            'note' => '+SUM(A1:A2)',
+        ]);
+
+        $csv = $this->get('/api/export/csv', $auth['headers'])->streamedContent();
+
+        $this->assertStringContainsString("'=CMD()", $csv);
+        $this->assertStringContainsString("'+SUM(A1:A2)", $csv);
+    }
 }

@@ -6,7 +6,7 @@ data class Transaction(
     val note: String,
     val date: String,
     val dateIso: String,
-    val amount: Long,
+    val amount: Double,
     val isIncome: Boolean,
     val iconRes: Int,
     val iconBgRes: Int,

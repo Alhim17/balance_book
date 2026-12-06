@@ -73,6 +73,7 @@ class TransactionForm
                     ->minValue(1),
                 DatePicker::make('transaction_date')
                     ->label('Tanggal Transaksi')
+                    ->maxDate(now())
                     ->required(),
             ]);
     }

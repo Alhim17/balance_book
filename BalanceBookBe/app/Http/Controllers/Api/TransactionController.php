@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Transaction;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -28,7 +29,7 @@ class TransactionController extends Controller
             ->latest('id');
 
         if (! empty($payload['search'])) {
-            $search = $this->escapeLike($payload['search']);
+            $search = Transaction::escapeLike($payload['search']);
             $query->where(function ($builder) use ($search) {
                 $builder->where('category', 'like', "%{$search}%")
                     ->orWhere('note', 'like', "%{$search}%");
@@ -86,6 +87,21 @@ class TransactionController extends Controller
 
         return response()->json([
             'transactions' => $transactions,
+        ]);
+    }
+
+    public function categories(Request $request): JsonResponse
+    {
+        $categories = $request->user()
+            ->transactions()
+            ->select('category')
+            ->distinct()
+            ->orderBy('category')
+            ->pluck('category')
+            ->values();
+
+        return response()->json([
+            'categories' => $categories,
         ]);
     }
 
@@ -175,11 +191,5 @@ class TransactionController extends Controller
         $note = trim($note);
 
         return $note === '' ? null : $note;
-    }
-
-    /** Escape karakter wildcard LIKE agar input user tidak mengubah semantik filter. */
-    private function escapeLike(string $value): string
-    {
-        return str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $value);
     }
 }

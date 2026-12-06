@@ -105,7 +105,7 @@ class DashboardFragment : Fragment() {
             putExtra(AddTransactionActivity.EXTRA_ID, transaction.id.toLong())
             putExtra(AddTransactionActivity.EXTRA_TYPE, if (transaction.isIncome) "income" else "expense")
             putExtra(AddTransactionActivity.EXTRA_CATEGORY, transaction.category)
-            putExtra(AddTransactionActivity.EXTRA_AMOUNT, transaction.amount.toDouble())
+            putExtra(AddTransactionActivity.EXTRA_AMOUNT, transaction.amount)
             putExtra(AddTransactionActivity.EXTRA_NOTE, transaction.note)
             putExtra(AddTransactionActivity.EXTRA_DATE, transaction.dateIso)
         }

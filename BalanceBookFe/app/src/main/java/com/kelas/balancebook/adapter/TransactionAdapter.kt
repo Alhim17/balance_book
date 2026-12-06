@@ -8,8 +8,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.kelas.balancebook.R
 import com.kelas.balancebook.databinding.ItemTransactionBinding
 import com.kelas.balancebook.model.Transaction
-import java.text.NumberFormat
-import java.util.Locale
+import com.kelas.balancebook.util.CurrencyUtils
 
 class TransactionAdapter(
     private var items: List<Transaction>,
@@ -30,9 +29,8 @@ class TransactionAdapter(
             binding.tvCategory.text = transaction.category
             binding.tvNote.text = "${transaction.note} • ${transaction.date}"
 
-            val formatted = NumberFormat.getInstance(Locale("id", "ID")).format(transaction.amount)
             val sign = if (transaction.isIncome) "+" else "-"
-            binding.tvAmount.text = "$sign Rp $formatted"
+            binding.tvAmount.text = "$sign ${CurrencyUtils.format(transaction.amount, null)}"
 
             val amountColor = ContextCompat.getColor(
                 ctx,

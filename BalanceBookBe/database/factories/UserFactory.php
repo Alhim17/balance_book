@@ -42,4 +42,13 @@ class UserFactory extends Factory
             'email_verified_at' => null,
         ]);
     }
+
+    public function admin(): static
+    {
+        return $this->afterMaking(function (User $user): void {
+            $user->forceFill(['is_admin' => true]);
+        })->afterCreating(function (User $user): void {
+            $user->forceFill(['is_admin' => true])->save();
+        });
+    }
 }
